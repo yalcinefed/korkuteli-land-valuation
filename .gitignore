@@ -1,0 +1,9 @@
+data/private/*
+!data/private/.gitkeep
+CME434_Final_Project_*.pdf
+~$*
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+.streamlit/secrets.toml
