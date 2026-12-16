@@ -1,0 +1,10 @@
+system:index,crs,data_type,file,layer,nodata,resolution_m,source,.geo
+0,EPSG:5254,int16,korkuteli_ndvi.tif,ndvi,-32768,30,"COPERNICUS/S2_SR_HARMONIZED median 2026-05-01/2026-10-31, (B8-B4)/(B8+B4) x 10000","{""type"":""MultiPoint"",""coordinates"":[]}"
+1,EPSG:5254,int16,korkuteli_ndbi.tif,ndbi,-32768,30,"COPERNICUS/S2_SR_HARMONIZED median 2026-05-01/2026-10-31, (B11-B8)/(B11+B8) x 10000","{""type"":""MultiPoint"",""coordinates"":[]}"
+2,EPSG:5254,int16,korkuteli_mndwi.tif,mndwi,-32768,30,"COPERNICUS/S2_SR_HARMONIZED median 2026-05-01/2026-10-31, (B3-B11)/(B3+B11) x 10000","{""type"":""MultiPoint"",""coordinates"":[]}"
+3,EPSG:5254,int16,korkuteli_viirs.tif,viirs,-32768,450,"NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG avg_rad median 2025-11-01/2026-11-01, nW/cm2/sr x 100","{""type"":""MultiPoint"",""coordinates"":[]}"
+4,EPSG:5254,int16,korkuteli_elevation.tif,elevation,-32768,30,"COPERNICUS/DEM/GLO30 DEM, m","{""type"":""MultiPoint"",""coordinates"":[]}"
+5,EPSG:5254,int16,korkuteli_slope.tif,slope,-32768,30,"COPERNICUS/DEM/GLO30 ee.Terrain.slope, degrees x 100","{""type"":""MultiPoint"",""coordinates"":[]}"
+6,EPSG:5254,int16,korkuteli_built_share.tif,built_share,-32768,30,"ESA/WorldCover/v200 (2021) class 50 share in 30 m cell, %","{""type"":""MultiPoint"",""coordinates"":[]}"
+7,EPSG:5254,int16,korkuteli_landcover.tif,landcover,-32768,30,"ESA/WorldCover/v200 (2021) class, mode in 30 m cell","{""type"":""MultiPoint"",""coordinates"":[]}"
+8,EPSG:5254,int16,korkuteli_built_change.tif,built_change,-32768,100,"JRC/GHSL/P2023A/GHS_BUILT_S built_surface 2020 minus 2010, m2 per 100 m cell","{""type"":""MultiPoint"",""coordinates"":[]}"
