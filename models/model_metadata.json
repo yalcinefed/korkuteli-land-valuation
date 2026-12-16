@@ -1,0 +1,50 @@
+{
+  "model": "RandomForest",
+  "version": "v1",
+  "trained_on": "2026-12-16",
+  "target": "log(unit_tl_m2); predictions are exp(model output) in TL/m2",
+  "features": [
+    "log_m2",
+    "imarli",
+    "imar_konut",
+    "imar_bag_bahce",
+    "imar_ticari_diger",
+    "kaks",
+    "gabari_m",
+    "tapu_mustakil",
+    "dist_centre_m",
+    "dist_main_road_m",
+    "dist_local_road_m",
+    "dist_school_m",
+    "dist_health_m",
+    "dist_park_m",
+    "dist_water_m",
+    "dist_bus_stop_m",
+    "dist_settlement_m",
+    "dist_industry_m",
+    "ndvi_100m",
+    "ndbi_100m",
+    "mndwi_100m",
+    "viirs_rad",
+    "elevation_m",
+    "slope_deg_100m",
+    "built_share_500m",
+    "built_change_500m",
+    "landcover"
+  ],
+  "params": {
+    "max_depth": 10,
+    "min_samples_leaf": 2,
+    "max_features": 0.5,
+    "n_estimators": 800
+  },
+  "n_training": 300,
+  "validation": "nested spatial block CV, 5 km blocks, 5 outer x 4 inner folds, 20 candidates",
+  "cv_metrics": {
+    "r2_tl_m2": 0.4823,
+    "rmse_tl_m2": 1815.8421,
+    "mae_tl_m2": 778.8983,
+    "r2_log": 0.6355,
+    "rmse_log": 0.6657
+  }
+}

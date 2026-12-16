@@ -1,0 +1,16 @@
+model,fold,max_depth,min_samples_leaf,max_features,n_estimators,learning_rate,subsample,colsample_bytree,min_child_weight,reg_lambda,num_leaves,min_child_samples,subsample_freq
+RandomForest,0,,2.0,0.5,500,,,,,,,,
+RandomForest,1,10.0,2.0,0.5,800,,,,,,,,
+RandomForest,2,,4.0,0.7,300,,,,,,,,
+RandomForest,3,10.0,2.0,1.0,500,,,,,,,,
+RandomForest,4,,4.0,0.7,300,,,,,,,,
+XGBoost,0,2.0,,,200,0.05,0.8,0.5,3.0,5.0,,,
+XGBoost,1,2.0,,,200,0.05,0.8,0.5,3.0,5.0,,,
+XGBoost,2,3.0,,,800,0.02,0.8,0.5,1.0,1.0,,,
+XGBoost,3,2.0,,,400,0.05,1.0,1.0,5.0,1.0,,,
+XGBoost,4,6.0,,,800,0.02,0.6,0.7,1.0,0.5,,,
+LightGBM,0,,,,400,0.05,1.0,1.0,,1.0,31.0,5.0,1.0
+LightGBM,1,,,,800,0.02,0.6,0.7,,5.0,4.0,10.0,1.0
+LightGBM,2,,,,400,0.05,1.0,1.0,,1.0,31.0,5.0,1.0
+LightGBM,3,,,,200,0.05,0.8,0.5,,5.0,31.0,5.0,1.0
+LightGBM,4,,,,200,0.02,0.8,0.5,,1.0,15.0,10.0,1.0

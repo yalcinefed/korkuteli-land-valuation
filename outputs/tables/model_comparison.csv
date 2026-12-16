@@ -1,0 +1,8 @@
+model,tuning,r2_tl_m2,rmse_tl_m2,mae_tl_m2,r2_log,rmse_log
+Baseline (training median),-,-0.1409,2695.7351,1301.5296,-0.0549,1.1326
+RandomForest,default parameters,0.4805,1819.1183,777.8069,0.6319,0.6690
+RandomForest,tuned (nested spatial CV),0.4823,1815.8421,778.8983,0.6355,0.6657
+XGBoost,default parameters,0.2997,2111.9496,905.8162,0.5853,0.7101
+XGBoost,tuned (nested spatial CV),0.4153,1929.8165,830.0304,0.6358,0.6655
+LightGBM,default parameters,0.5227,1743.5831,834.4130,0.5832,0.7119
+LightGBM,tuned (nested spatial CV),0.4692,1838.6305,827.3715,0.6082,0.6902
