@@ -1,0 +1,10 @@
+layer,features,tags,source,download_date,crs,area
+main_roads,383,"highway=['motorway', 'trunk', 'primary', 'secondary', 'motorway_link', 'trunk_link', 'primary_link', 'secondary_link']",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+local_roads,2640,"highway=['tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street']",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+schools,2,"amenity=['school', 'kindergarten', 'college', 'university']",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+health,1,"amenity=['hospital', 'clinic', 'doctors']; healthcare=True",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+parks,14,"leisure=['park', 'playground', 'garden']",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+water,126,"waterway=['river', 'stream', 'canal']; natural=['water']",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+bus_stops,16,"highway=['bus_stop']; amenity=['bus_station']; public_transport=['platform', 'stop_position', 'station']",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+settlements,86,"place=['town', 'village', 'hamlet', 'neighbourhood', 'suburb', 'quarter']",OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
+industry,5,landuse=['industrial'],OpenStreetMap contributors (ODbL) via Overpass API,2026-12-16,EPSG:5254,"Korkuteli, Antalya, Türkiye boundary + 3000 m buffer"
