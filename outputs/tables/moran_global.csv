@@ -1,0 +1,5 @@
+variable,weights,moran_i,expected_i,z_norm,p_norm,p_permutation,permutations,n
+log_unit_tl_m2,"KNN k=4, row-standardised",0.4922,-0.0033,13.12,2.6012499924756392e-39,0.001,999,300
+log_unit_tl_m2,"KNN k=8, row-standardised",0.4602,-0.0033,17.36,1.744864555063157e-67,0.001,999,300
+log_unit_tl_m2,"KNN k=12, row-standardised",0.4032,-0.0033,18.76,1.497861917806841e-78,0.001,999,300
+log_unit_tl_m2,"KNN k=16, row-standardised",0.3707,-0.0033,20.01,4.2461195015302616e-89,0.001,999,300
