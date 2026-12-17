@@ -1,0 +1,5 @@
+scenario,label,reference_m2,tapu_mustakil,listings_in_group,cells,mean_tl_m2,p05_tl_m2,p25_tl_m2,median_tl_m2,p75_tl_m2,p95_tl_m2,min_tl_m2,max_tl_m2,observed_median_tl_m2
+tarla_arazi,Tarla / Arazi (unzoned),2992.50,1,222,2807885,508.90,207.54,326.60,418.61,599.99,1124.45,118.19,2858.63,554.58
+bag_bahce,Bağ & Bahçe,2427.00,1,20,2807885,919.05,390.31,599.04,766.84,1093.05,1977.75,229.96,4682.16,1677.10
+konut,Konut (residential zoning),525.50,1,52,2807885,2392.30,993.25,1483.42,1981.99,2793.72,5347.91,567.84,12955.46,4017.72
+ticari_diger,Ticari / other zoned,618.50,1,6,2807885,1800.19,715.43,1101.23,1475.28,2099.96,4122.14,399.64,9709.62,2714.70

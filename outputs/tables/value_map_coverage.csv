@@ -1,0 +1,6 @@
+distance_to_nearest_listing,share_of_cells_pct
+<= 1 km,23.21
+<= 2 km,53.24
+<= 5 km,94.65
+<= 10 km,99.99
+> 10 km,0.01
