@@ -6,7 +6,7 @@ Projected coordinate system: TUREF / TM30 (EPSG:5254). Geographic coordinates: W
 
 ## Listings
 
-300 "Satılık Arsa" listings were collected manually from publicly visible listings on sahibinden.com (79) and emlakjet.com (221) on 2026-12-16. Listing dates range from 2026-10-15 to 2026-12-16. Parcel coordinates were taken from the location map of each listing. Listing numbers, URLs, parcel numbers and seller type are kept in the private report appendix and are not published.
+300 "Satılık Arsa" listings were collected manually from publicly visible listings on sahibinden.com (79) and emlakjet.com (221) on 2026-12-16 and 2026-12-17. Listing dates range from 2026-10-15 to 2026-12-17. Parcel coordinates were taken from the location map of each listing. Listing numbers, URLs, parcel numbers and seller type are kept in the private report appendix and are not published.
 
 ## Identifiers and coordinates
 

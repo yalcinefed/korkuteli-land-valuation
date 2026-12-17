@@ -1,7 +1,7 @@
 {
-  "model": "RandomForest",
+  "model": "LightGBM",
   "version": "v1",
-  "trained_on": "2026-12-16",
+  "trained_on": "2026-12-17",
   "target": "log(unit_tl_m2); predictions are exp(model output) in TL/m2",
   "features": [
     "log_m2",
@@ -33,18 +33,22 @@
     "landcover"
   ],
   "params": {
-    "max_depth": 10,
-    "min_samples_leaf": 2,
-    "max_features": 0.5,
-    "n_estimators": 800
+    "n_estimators": 800,
+    "learning_rate": 0.02,
+    "num_leaves": 4,
+    "min_child_samples": 10,
+    "subsample": 0.6,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5.0
   },
   "n_training": 300,
   "validation": "nested spatial block CV, 5 km blocks, 5 outer x 4 inner folds, 20 candidates",
   "cv_metrics": {
-    "r2_tl_m2": 0.4823,
-    "rmse_tl_m2": 1815.8421,
-    "mae_tl_m2": 778.8983,
-    "r2_log": 0.6355,
-    "rmse_log": 0.6657
+    "r2_tl_m2": 0.46,
+    "rmse_tl_m2": 1853.9022,
+    "mae_tl_m2": 819.8593,
+    "r2_log": 0.6007,
+    "rmse_log": 0.6953
   }
 }
