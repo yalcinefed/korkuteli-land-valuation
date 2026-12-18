@@ -8,3 +8,9 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 .osm_cache/
+app/runtime/
+.pytest_cache/
+qgis/
+sunum_hazirlik/
+*.aux.xml
+.claude/

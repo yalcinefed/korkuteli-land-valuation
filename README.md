@@ -27,4 +27,26 @@
 | `outputs/` | Maps and figures |
 | `report/` | Project report |
 
+## Web GIS application
+
+Run locally:
+
+```bash
+pip install -r requirements.txt
+streamlit run app/app.py
+```
+
+| Page | Function |
+|---|---|
+| Map & valuation | Click any location or a listing point to see the predicted value (TL/m²), price index and listing details |
+| Fair-price check | Compare an asking price with the predicted value: underpriced, fair or overpriced (±15 %, adjustable) |
+| Search & filter | Search listings by budget, area and imar durumu; filter by value class; best-value options on the map |
+| Scenarios | Add a park, school, health facility, public transport stop or main road access, or change emsal / gabari, and see the change in predicted value |
+| Price index map | Predicted TL/m² on a 90 m grid as an index (study-area median = 100) |
+| Upload data | Upload new listings or feature layers (CSV / GeoJSON) from templates, with column and coordinate validation |
+| Update model | Retrain with the uploaded data; accuracy, maps and price index before and after, with model version and date |
+| Download results | Listing valuations (CSV, GeoJSON), value and index grids (GeoTIFF, CSV), model metadata |
+
+All processing runs on the application's own backend: the model, the listings and every feature layer are stored in this repository, and no third-party API or external data service is called. The online basemap is optional.
+
 > The results are guidance only and are not an official appraisal by a licensed valuation expert.
