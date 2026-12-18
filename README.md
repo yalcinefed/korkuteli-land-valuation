@@ -19,7 +19,7 @@
 | Folder | Content |
 |---|---|
 | `data/raw/` | Source layers (`gee/`, `osm/`, `boundary/`) |
-| `data/processed/` | Model datasets |
+| `data/processed/` | Model dataset |
 | `notebooks/` | Analysis notebooks |
 | `src/` | Data preparation and modelling code |
 | `app/` | Web GIS application |
@@ -45,7 +45,7 @@ streamlit run app/app.py
 | Price index map | Predicted TL/m² on a 90 m grid as an index (study-area median = 100) |
 | Upload data | Upload new listings or feature layers (CSV / GeoJSON) from templates, with column and coordinate validation |
 | Update model | Retrain with the uploaded data; accuracy, maps and price index before and after, with model version and date |
-| Download results | Listing valuations (CSV, GeoJSON), value and index grids (GeoTIFF, CSV), model metadata |
+| Download results | Listing valuations (CSV, GeoJSON), value and index grids (GeoTIFF, CSV), model metadatas |
 
 All processing runs on the application's own backend: the model, the listings and every feature layer are stored in this repository, and no third-party API or external data service is called. The online basemap is optional.
 
