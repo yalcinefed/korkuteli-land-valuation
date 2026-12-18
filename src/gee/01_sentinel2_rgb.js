@@ -1,6 +1,5 @@
 var START = '2026-09-01';
 var END = '2026-12-15';
-var CLEAR_THRESHOLD = 0.6;
 var EXPORT_FOLDER = 'korkuteli-data';
 var EXPORT_CRS = 'EPSG:5254';
 var VIS = {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000, gamma: 1.2};
@@ -13,27 +12,24 @@ var studyArea = ee.FeatureCollection(ee.Algorithms.If(
   gaul.size().gt(0), gaul, ee.FeatureCollection([ee.Feature(bbox)])));
 var aoi = studyArea.geometry();
 
-var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
 var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterBounds(aoi)
   .filterDate(START, END)
-  .linkCollection(csPlus, ['cs_cdf'])
   .map(function (img) {
     return img.set('day', img.date().format('YYYY-MM-dd'));
   });
 
 var days = ee.List(s2.aggregate_array('day')).distinct();
-var candidates = ee.FeatureCollection(days.map(function (day) {
+var perDay = ee.FeatureCollection(days.map(function (day) {
   var sameDay = s2.filter(ee.Filter.eq('day', day));
-  var clear = sameDay.mosaic().select('cs_cdf').gte(CLEAR_THRESHOLD).unmask(0);
-  var clearFraction = clear.reduceRegion({
-    reducer: ee.Reducer.mean(),
-    geometry: aoi,
-    scale: 200,
-    maxPixels: 1e9
-  }).get('cs_cdf');
-  return ee.Feature(null, {day: day, clear_fraction: clearFraction, tiles: sameDay.size()});
-})).sort('clear_fraction', false);
+  return ee.Feature(null, {
+    day: day,
+    tiles: sameDay.aggregate_array('MGRS_TILE').distinct().size(),
+    cloud_pct: sameDay.aggregate_mean('CLOUDY_PIXEL_PERCENTAGE')
+  });
+}));
+var fullCover = s2.aggregate_array('MGRS_TILE').distinct().size();
+var candidates = perDay.filter(ee.Filter.eq('tiles', fullCover)).sort('cloud_pct');
 
 var best = ee.Feature(candidates.first());
 var bestDay = ee.String(best.get('day'));
@@ -43,7 +39,7 @@ var rgb = scene.mosaic().select(['B4', 'B3', 'B2']).clip(aoi);
 var metadata = ee.FeatureCollection([best.set({
   boundary_source: ee.Algorithms.If(gaul.size().gt(0), 'FAO/GAUL/2015/level2', 'OSM bounding box'),
   collection: 'COPERNICUS/S2_SR_HARMONIZED',
-  cloud_mask: 'GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED cs_cdf >= ' + CLEAR_THRESHOLD,
+  selection: 'day with full tile cover and lowest mean CLOUDY_PIXEL_PERCENTAGE',
   search_window: START + ' / ' + END,
   products: scene.aggregate_array('PRODUCT_ID').join(';'),
   spacecraft: scene.aggregate_array('SPACECRAFT_NAME').distinct().join(';'),
@@ -58,7 +54,7 @@ print('Selected scene', metadata);
 Map.centerObject(aoi, 10);
 Map.setOptions('HYBRID');
 Map.addLayer(rgb, VIS, 'Sentinel-2 RGB');
-Map.addLayer(ee.Image().byte().paint(studyArea, 0, 2), {palette: ['ffff00']}, 'Korkuteli boundary');
+Map.addLayer(ee.Image().byte().paint(ee.FeatureCollection([ee.Feature(aoi.simplify(200))]), 0, 2), {palette: ['ffff00']}, 'Korkuteli boundary');
 
 var titleLabel = ui.Label('Korkuteli, Antalya - Sentinel-2 L2A true colour (B4, B3, B2)',
   {fontWeight: 'bold', fontSize: '15px', margin: '2px 6px'});
