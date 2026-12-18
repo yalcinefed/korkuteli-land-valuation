@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [30.2015, 37.0702]},
+     "properties": {"ilan_tarihi": "2026-12-17", "imar_durumu": "Konut", "m2": 500, "fiyat_tl": 2000000,
+                    "kaks": 0.6, "gabari_m": 6.5, "tapu_durumu": "Müstakil Tapulu"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [30.15, 37.125]},
+     "properties": {"ilan_tarihi": "2026-12-17", "imar_durumu": "Tarla", "m2": 5000, "fiyat_tl": 2500000,
+                    "kaks": null, "gabari_m": null, "tapu_durumu": "Hisseli Tapu"}}
+  ]
+}

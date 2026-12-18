@@ -15,6 +15,6 @@ shap>=0.46
 libpysal>=4.12
 esda>=2.6
 matplotlib>=3.9
-streamlit>=1.40
+streamlit>=1.68
 folium>=0.18
 streamlit-folium>=0.23
