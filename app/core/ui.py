@@ -37,6 +37,7 @@ h1, h2, h3, h4 {{ letter-spacing: -0.015em; }}
 .kv-head h1 {{ font-size: 1.75rem; line-height: 1.2; margin: 0 0 .35rem; padding: 0; color: var(--kv-ink); }}
 .kv-head .kv-meta {{ color: var(--kv-muted); font-size: .88rem; line-height: 1.6; }}
 .kv-head .kv-meta b {{ color: var(--kv-ink); font-weight: 600; }}
+.kv-head .kv-meta a {{ color: var(--kv-ink); text-underline-offset: 3px; }}
 .kv-chip {{
   display: inline-block; padding: 1px 9px; border-radius: 6px; font-size: .78rem; font-weight: 600;
   background: var(--kv-chip); color: var(--kv-accent); border: 1px solid var(--kv-line);
@@ -119,12 +120,15 @@ def header(model_label: str, stats: list[tuple[str, str]]) -> None:
     team = ", ".join(f"<b>{html.escape(n)}</b> ({no})" for n, no in cfg.STUDENTS)
     cells = "".join(f'<div class="kv-stat"><b>{html.escape(v)}</b><span>{html.escape(k)}</span></div>'
                     for k, v in stats)
+    links = " · ".join(f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(name)}</a>'
+                       for name, url in cfg.LINKS.items() if url)
+    links = f"<br>{links}" if links else ""
     st.html(f"""
     <section class="kv-head">
       <h1>{html.escape(cfg.PROJECT_TITLE)}</h1>
       <div class="kv-meta">{html.escape(cfg.COURSE)} · {html.escape(cfg.STUDY_AREA)}<br>
         {team} · Supervisor: <b>{html.escape(cfg.SUPERVISOR)}</b><br>
-        Model <span class="kv-chip">{html.escape(model_label)}</span> · {html.escape(cfg.DISCLAIMER)}</div>
+        Model <span class="kv-chip">{html.escape(model_label)}</span> · {html.escape(cfg.DISCLAIMER)}{links}</div>
       <div class="kv-stats">{cells}</div>
     </section>""")
 

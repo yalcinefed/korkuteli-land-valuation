@@ -19,6 +19,12 @@ STUDENTS = [
 SUPERVISOR = "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
 DISCLAIMER = "Estimates are for guidance only and are not an official appraisal."
 
+LINKS = {
+    "GitHub repository": "https://github.com/yalcinefed/korkuteli-land-valuation",
+    "Zenodo archive": "",
+    "Hosted system": "",
+}
+
 MODEL_PATH = ROOT / "models" / "best_model.joblib"
 META_PATH = ROOT / "models" / "model_metadata.json"
 POINTS_CSV = ROOT / "data" / "processed" / "value_points.csv"
