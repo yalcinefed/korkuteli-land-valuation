@@ -1,0 +1,16 @@
+{
+  "title": "A GIS and ML-Based Land Parcel Valuation System for Decision Support (Korkuteli, Antalya)",
+  "upload_type": "software",
+  "description": "<p>Land parcel valuation for Korkuteli, Antalya: 300 manually collected land listings, 27 features from OpenStreetMap and Google Earth Engine, Random Forest, XGBoost and LightGBM compared with nested spatial block cross-validation, a 30 m land value map and a Streamlit web GIS decision support application.</p><p>CME434 Geographic Information Systems, Karabük University.</p><p>Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab</p><p>The results are guidance only and are not an official appraisal by a licensed valuation expert.</p>",
+  "creators": [
+    {"name": "Demirtaş, Yalçın Efe", "affiliation": "Karabük University"},
+    {"name": "Kalay, Cafer Mert", "affiliation": "Karabük University"},
+    {"name": "Tarlacık, Ali Mert", "affiliation": "Karabük University"}
+  ],
+  "contributors": [
+    {"name": "Abujayyab, Sohaib K. M.", "affiliation": "Karabük University", "type": "Supervisor"}
+  ],
+  "keywords": ["GIS", "land valuation", "machine learning", "LightGBM", "spatial cross-validation", "Korkuteli", "Streamlit"],
+  "license": "MIT",
+  "language": "eng"
+}
