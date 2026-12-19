@@ -1,5 +1,7 @@
 # A GIS and ML-Based Land Parcel Valuation System for Decision Support
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25418582.svg)](https://doi.org/10.5281/zenodo.25418582)
+
 **Study area:** Korkuteli, Antalya, Türkiye
 
 **Course:** CME434 Geographic Information Systems, Karabük University
@@ -7,6 +9,8 @@
 **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
 
 **Web application:** https://korkuteli-land-valuation.streamlit.app
+
+**Zenodo archive:** https://doi.org/10.5281/zenodo.25418582
 
 ## Group members
 

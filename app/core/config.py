@@ -21,7 +21,7 @@ DISCLAIMER = "Estimates are for guidance only and are not an official appraisal.
 
 LINKS = {
     "GitHub repository": "https://github.com/yalcinefed/korkuteli-land-valuation",
-    "Zenodo archive": "",
+    "Zenodo archive": "https://doi.org/10.5281/zenodo.25418582",
     "Hosted system": "https://korkuteli-land-valuation.streamlit.app",
 }
 
