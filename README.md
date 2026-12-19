@@ -236,8 +236,6 @@ Rasters: [`outputs/rasters/`](outputs/rasters) (GeoTIFF, EPSG:5254).
 
 ![Every page shows the project title, group members, supervisor and the disclaimer.](docs/screenshots/11_header_disclaimer.png)
 
-*Every page shows the project title, group members, supervisor and the disclaimer.*
-
 ### Run locally
 
 ```bash
