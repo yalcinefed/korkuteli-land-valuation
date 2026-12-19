@@ -22,7 +22,7 @@ DISCLAIMER = "Estimates are for guidance only and are not an official appraisal.
 LINKS = {
     "GitHub repository": "https://github.com/yalcinefed/korkuteli-land-valuation",
     "Zenodo archive": "",
-    "Hosted system": "",
+    "Hosted system": "https://korkuteli-land-valuation.streamlit.app",
 }
 
 MODEL_PATH = ROOT / "models" / "best_model.joblib"

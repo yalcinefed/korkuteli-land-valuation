@@ -6,6 +6,8 @@
 
 **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
 
+**Web application:** https://korkuteli-land-valuation.streamlit.app
+
 ## Group members
 
 | Name | Student number |
@@ -50,3 +52,7 @@ streamlit run app/app.py
 All processing runs on the application's own backend: the model, the listings and every feature layer are stored in this repository, and no third-party API or external data service is called. The online basemap is optional.
 
 > The results are guidance only and are not an official appraisal by a licensed valuation expert.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
