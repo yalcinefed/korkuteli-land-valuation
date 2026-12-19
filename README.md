@@ -4,7 +4,7 @@
 
 **Study area:** Korkuteli, Antalya, Türkiye
 
-**Course:** CME434 Geographic Information Systems, Karabük University
+**Course:** CPE419 - Geographic Information Systems, Karabük University
 
 **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
 
