@@ -81,3 +81,39 @@ Exported by `src/gee/02_feature_rasters.js` to GeoTIFF in EPSG:5254 (`data/raw/g
 | landcover | class code | ESA WorldCover class at the parcel: 10 tree cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare/sparse vegetation, 80 water, 90 herbaceous wetland | ESA/WorldCover/v200, mode in 30 m cell | 2021 | 10 m, exported at 30 m |
 
 Raster values are stored as 16-bit integers; NDVI, NDBI and MNDWI are scaled by 10 000, VIIRS and slope by 100, and are rescaled when sampled. Pixels outside the export footprint are set to nodata (−32768) by `src/prepare_rasters.py`.
+
+## Shapefile column names
+
+Shapefile column names are limited to 10 characters. The columns below are shortened in `value_points.shp`; the others keep their name.
+
+| Shapefile | Full name |
+|---|---|
+| lat | latitude |
+| lon | longitude |
+| ilan_tar | ilan_tarihi |
+| imar | imar_durumu |
+| imar_grp | imar_grup |
+| unit_tlm2 | unit_tl_m2 |
+| log_unit | log_unit_tl_m2 |
+| im_konut | imar_konut |
+| im_bag | imar_bag_bahce |
+| im_ticari | imar_ticari_diger |
+| tapu_must | tapu_mustakil |
+| d_centre | dist_centre_m |
+| d_mainrd | dist_main_road_m |
+| d_localrd | dist_local_road_m |
+| d_school | dist_school_m |
+| d_health | dist_health_m |
+| d_park | dist_park_m |
+| d_water | dist_water_m |
+| d_busstop | dist_bus_stop_m |
+| d_settle | dist_settlement_m |
+| d_industr | dist_industry_m |
+| ndvi | ndvi_100m |
+| ndbi | ndbi_100m |
+| mndwi | mndwi_100m |
+| viirs | viirs_rad |
+| elev_m | elevation_m |
+| slope_deg | slope_deg_100m |
+| built_shr | built_share_500m |
+| built_chg | built_change_500m |

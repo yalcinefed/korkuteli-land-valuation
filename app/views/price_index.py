@@ -28,7 +28,7 @@ with left:
     st_folium(m, height=600, use_container_width=True, key="pi_map", returned_objects=[])
 with right:
     c1, c2 = st.columns(2)
-    c1.metric("Index 100 equals", f"{median:,.0f} TL/m²")
+    c1.metric("Index 100 equals (TL/m²)", f"{median:,.0f}")
     c2.metric("Area above the median", f"{(index > 100).mean():.0%}")
     st.html(mapping.index_legend_html())
     st.markdown("**Share of the study area in each index class**")

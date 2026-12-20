@@ -53,7 +53,7 @@ Is the asking price of a plot of land fair? This project answers that question f
 | # | Requirement | Marks | How we meet it | Where |
 |---|---|---|---|---|
 | 1 | Study area and listing collection | 10 | Korkuteli district, Antalya. Dated Sentinel-2 RGB image from GEE (10 Sep 2026). **300** "Satılık Arsa" listings collected **manually** from publicly visible listings on sahibinden.com (79) and emlakjet.com (221) on **16 and 17 December 2026**; listing dates run from 15 Oct to 17 Dec 2026. No scraping, no bots, no seller names or phone numbers. | [Sentinel-2 map](outputs/maps/sentinel2_rgb_20260910.png), [GEE script](src/gee/01_sentinel2_rgb.js), [data dictionary](data/processed/data_dictionary.md) |
-| 2 | Parcel coordinates and ad details | 10 | Every listing has İlan Tarihi, İmar Durumu, m², Fiyat (TL), Kaks, Gabari and Tapu Durumu. `unit_tl_m2 = fiyat_tl / m2` is the model label. Coordinates come from the map location of each listing. Saved as `value_points` (GPKG, SHP, GeoJSON) and `value_points.csv`. | [`data/processed/`](data/processed) |
+| 2 | Parcel coordinates and ad details | 10 | Every listing has İlan Tarihi, İmar Durumu, m², Fiyat (TL), Kaks, Gabari and Tapu Durumu. `unit_tl_m2 = fiyat_tl / m2` is the model label. İlan No, URL and Kimden were also recorded and are kept in the private appendix. Coordinates come from the map location of each listing. Saved as `value_points` (GPKG, SHP, GeoJSON) and `value_points.csv`. | [`data/processed/`](data/processed) |
 | 3 | Features preparation | 10 | **27 features**: listing details, 10 OpenStreetMap distance features (centre, main and local roads, schools, health, parks, water, bus stops, settlements, industry) and 9 Earth Engine features (NDVI, NDBI, MNDWI, VIIRS night lights, elevation, slope, land cover, built-up share, built-up change). Source, date and resolution of each feature are documented. | [Data dictionary](data/processed/data_dictionary.md), [GEE feature script](src/gee/02_feature_rasters.js), [`src/features.py`](src/features.py) |
 | 4 | Spatial regression dataset | 10 | One row per listing. `value_points.gpkg` / `.shp`, `regression_dataset.csv` (with `latitude`, `longitude`, projected `x`, `y` and the label) and `data_dictionary.md`. **Global Moran's I** and a **LISA map** show strong spatial clustering of land value. | [`regression_dataset.csv`](data/processed/regression_dataset.csv), [Moran](outputs/tables/moran_global.csv), [LISA map](outputs/maps/lisa_map.png) |
 | 5 | Model development, training and testing | 15 | Random Forest, XGBoost and LightGBM, each trained with default and tuned hyper-parameters. **Nested spatial block cross-validation** (5 km blocks, 5 outer x 4 inner folds, 20 candidates) with R² and RMSE (TL/m²). **SHAP** explains the final model. Comparison table below. | [`src/train_models.py`](src/train_models.py), [`outputs/tables/`](outputs/tables), [`outputs/figures/`](outputs/figures) |
@@ -251,7 +251,7 @@ Run the tests with `pip install -r requirements-dev.txt` and `pytest`.
 
 | Folder | Content |
 |---|---|
-| `data/raw/` | Source layers: `gee/` (Sentinel-2 RGB and feature rasters), `osm/` (OpenStreetMap layers), `boundary/` (GAUL district boundary) |
+| `data/raw/` | Source layers: `gee/` (Sentinel-2 RGB and feature rasters), `osm/` (OpenStreetMap layers), `boundary/` (OpenStreetMap and GAUL district boundaries) |
 | `data/processed/` | `value_points` (GPKG, SHP, GeoJSON, CSV), `regression_dataset.csv`, `data_dictionary.md` |
 | `notebooks/` | Analysis notebook (`korkuteli_valuation.ipynb`) |
 | `src/` | Data preparation, features, spatial autocorrelation, model training, value mapping; `src/gee/` holds the Earth Engine scripts |
@@ -266,6 +266,7 @@ Run the tests with `pip install -r requirements-dev.txt` and `pytest`.
 | Step | Script |
 |---|---|
 | Sentinel-2 image and feature rasters from Earth Engine | `src/gee/01_sentinel2_rgb.js`, `src/gee/02_feature_rasters.js` |
+| Dated Sentinel-2 map | `src/sentinel2_map.py` |
 | OpenStreetMap layers | `src/osm_download.py` |
 | Clean the 30 m rasters | `src/prepare_rasters.py` |
 | Build the point layers and regression dataset | `src/build_dataset.py` (uses `src/features.py`) |

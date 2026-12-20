@@ -17,7 +17,7 @@ STUDENTS = [
     ("Ali Mert Tarlacık", "2210213003"),
 ]
 SUPERVISOR = "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
-DISCLAIMER = "Estimates are for guidance only and are not an official appraisal."
+DISCLAIMER = "Estimates are for guidance only and are not an official appraisal by a licensed valuation expert."
 
 LINKS = {
     "GitHub repository": "https://github.com/yalcinefed/korkuteli-land-valuation",

@@ -80,11 +80,11 @@ with right:
         affected = np.abs(delta_pct) >= 0.5
         cell_km2 = (cfg.GRID_RES_M / 1000) ** 2
         k1, k2 = st.columns(2)
-        k1.metric("Median before", f"{np.median(base):,.0f} TL/m²")
-        k2.metric("Median after", f"{np.median(new):,.0f} TL/m²",
+        k1.metric("Before (TL/m²)", f"{np.median(base):,.0f}", help="Median predicted value")
+        k2.metric("After (TL/m²)", f"{np.median(new):,.0f}",
                   delta=f"{(np.median(new) / np.median(base) - 1) * 100:+.2f} %")
         k1, k2 = st.columns(2)
-        k1.metric("Area changed by 0.5 % or more", f"{affected.sum() * cell_km2:,.1f} km²")
+        k1.metric("Changed (km²)", f"{affected.sum() * cell_km2:,.1f}", help="Area where the value changes by 0.5 % or more")
         k2.metric("Mean change there", f"{delta_pct[affected].mean():+.1f} %" if affected.any() else "–")
         if affected.any():
             st.markdown("**How much the value changes, by area**")

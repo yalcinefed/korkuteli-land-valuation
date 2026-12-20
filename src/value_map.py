@@ -13,6 +13,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import rasterio  # noqa: E402
 from matplotlib.colors import BoundaryNorm, LogNorm  # noqa: E402
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter  # noqa: E402
 from rasterio.features import geometry_mask  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
 
@@ -111,6 +112,14 @@ def style_axes(ax, bnd: gpd.GeoDataFrame, pts: gpd.GeoDataFrame | None = None) -
     ax.set_ylabel("Northing (m, EPSG:5254)", fontsize=8)
 
 
+def label_value_bar(cb) -> None:
+    cb.locator = LogLocator(subs=(1, 2, 3, 5))
+    cb.formatter = FuncFormatter(lambda v, _: f"{v:,.0f}")
+    cb.minorformatter = NullFormatter()
+    cb.update_ticks()
+    cb.set_label("Predicted land value (TL/m², log scale)")
+
+
 def plot_value_panels(images: dict, refs: pd.DataFrame, profile: dict, bnd, pts, meta: dict) -> None:
     vmin = min(np.nanpercentile(i, 1) for i in images.values())
     vmax = max(np.nanpercentile(i, 99.5) for i in images.values())
@@ -123,7 +132,7 @@ def plot_value_panels(images: dict, refs: pd.DataFrame, profile: dict, bnd, pts,
         ax.set_title(f"{ref['label']}\nreference parcel {ref['m2']:,.0f} m², median "
                      f"{np.nanmedian(img):,.0f} TL/m²", fontsize=10)
     cb = fig.colorbar(im, ax=axes, orientation="horizontal", shrink=0.6, pad=0.02)
-    cb.set_label("Predicted land value (TL/m², log scale)")
+    label_value_bar(cb)
     fig.suptitle(f"Korkuteli predicted land value on a 30 m grid ({meta['model']} {meta['version']}, "
                  f"trained {meta['trained_on']})\nBlack dots: listings (n = {len(pts)}). "
                  "Guidance only, not an official appraisal.", fontsize=11)
@@ -137,7 +146,7 @@ def plot_main_value(img: np.ndarray, ref: pd.Series, profile: dict, bnd, pts, me
     im = ax.imshow(img, extent=extent(profile), cmap="magma_r", norm=norm, interpolation="nearest")
     style_axes(ax, bnd, pts)
     cb = fig.colorbar(im, ax=ax, shrink=0.7, pad=0.02)
-    cb.set_label("Predicted land value (TL/m², log scale)")
+    label_value_bar(cb)
     ax.set_title(f"Korkuteli land value map, {ref['label']}, reference parcel {ref['m2']:,.0f} m²\n"
                  f"{meta['model']} {meta['version']} ({meta['trained_on']}), 30 m grid, "
                  f"median {np.nanmedian(img):,.0f} TL/m²", fontsize=10)
